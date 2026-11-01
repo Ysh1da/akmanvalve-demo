@@ -1634,13 +1634,15 @@ body[data-active="contacts"] .form-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
-  margin-bottom: 1.75rem;
+  width: min(100%, 40rem);
+  margin: 0 auto 1.25rem;
   padding: 0.85rem 0;
   border-top: 1px solid rgba(14, 106, 150, 0.25);
   border-bottom: 1px solid rgba(14, 106, 150, 0.25);
   background: transparent;
+  text-align: center;
 }
 
 .inquiry-banner p {
@@ -1649,9 +1651,12 @@ body[data-active="contacts"] .form-status {
 }
 
 .yandex-form-root {
+  width: min(100%, 40rem);
+  margin-inline: auto;
   min-height: 420px;
   border: 1px solid var(--line);
   background: var(--white);
+  box-shadow: var(--shadow);
 }
 
 .yandex-form-frame {
