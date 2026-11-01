@@ -1,7 +1,7 @@
 /* Yandex Forms embed. Set the public form URL in CONFIGURED_URL below. */
 (function () {
   // Публичная ссылка Яндекс Формы, например: "https://forms.yandex.ru/u/abcdef123456/"
-  const CONFIGURED_URL = "";
+  const CONFIGURED_URL = "https://forms.yandex.ru/u/6ae705ce852af39c86cf9668/";
 
   function validUrl(value) {
     try {
@@ -29,7 +29,10 @@
   if (validUrl(CONFIGURED_URL)) {
     const frame = document.createElement("iframe");
     frame.className = "yandex-form-frame";
-    frame.src = CONFIGURED_URL;
+    const src = new URL(CONFIGURED_URL);
+    src.searchParams.set("iframe", "1");
+    if (product) src.searchParams.set("product", product);
+    frame.src = src.toString();
     frame.title = "Форма запроса ТКП";
     frame.loading = "lazy";
     frame.setAttribute("allowfullscreen", "");

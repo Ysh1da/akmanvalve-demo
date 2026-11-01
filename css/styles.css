@@ -469,7 +469,7 @@ a.is-disabled {
   inset: 0;
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.82) 0%, rgba(5, 58, 88, 0.55) 45%, rgba(3, 37, 56, 0.35) 100%),
-    url("../assets/images/hero-kip-equipment.jpg") center 40%/cover no-repeat;
+    url("../assets/images/hero-plant.jpg") center 40%/cover no-repeat;
   transform: scale(1.02);
   animation: heroZoom 18s ease-in-out infinite alternate;
 }
@@ -526,7 +526,7 @@ a.is-disabled {
   min-height: min(86vh, 780px);
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.78) 0%, rgba(5, 58, 88, 0.52) 42%, rgba(3, 37, 56, 0.32) 100%),
-    url("../assets/images/hero-kip-equipment.jpg") center 40%/cover no-repeat;
+    url("../assets/images/hero-plant.jpg") center 40%/cover no-repeat;
 }
 
 .hero-fresh .hero-content {
@@ -649,17 +649,18 @@ a.is-disabled {
 }
 
 .product-card-media {
-  aspect-ratio: 16 / 11;
-  background: var(--blue-50);
+  aspect-ratio: 1;
+  background: var(--white);
   overflow: hidden;
   position: relative;
 }
 
 .product-card-media img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0.45rem;
+  width: calc(100% - 0.9rem);
+  height: calc(100% - 0.9rem);
   object-fit: contain;
-  padding: 1rem;
   transition: transform 0.45s ease;
 }
 
@@ -1005,16 +1006,15 @@ body[data-active="contacts"] .form-status {
 }
 
 .gallery-main {
-  background: var(--blue-50);
+  background: var(--white);
   border: 1px solid var(--line);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
+  line-height: 0;
 }
 
 .gallery-main img {
-  max-height: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
   object-fit: contain;
 }
 
@@ -1061,7 +1061,7 @@ body[data-active="contacts"] .form-status {
 .page-banner {
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.88), rgba(5, 58, 88, 0.72)),
-    url("../assets/images/hero-kip-equipment.jpg") center 45%/cover;
+    url("../assets/images/hero-plant.jpg") center 45%/cover;
   color: var(--white);
   padding: 3.2rem 0;
 }
@@ -1414,15 +1414,17 @@ body[data-active="contacts"] .form-status {
 }
 
 .home-cat-img {
-  background: linear-gradient(160deg, #eef4f8, #f8fbfd);
-  display: grid;
-  place-items: center;
-  padding: 1.25rem;
+  aspect-ratio: 4 / 3;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
 }
 
 .home-cat-img img {
-  max-height: 160px;
-  width: auto;
+  position: absolute;
+  inset: 0.4rem;
+  width: calc(100% - 0.8rem);
+  height: calc(100% - 0.8rem);
   object-fit: contain;
   transition: transform 0.4s ease;
 }
@@ -1484,7 +1486,7 @@ body[data-active="contacts"] .form-status {
 .consult-band {
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.9) 0%, rgba(5, 58, 88, 0.78) 55%, rgba(3, 37, 56, 0.85) 100%),
-    url("../assets/images/hero-kip-equipment.jpg") center 50%/cover no-repeat;
+    url("../assets/images/hero-plant.jpg") center 50%/cover no-repeat;
   border: 0;
   padding: 3.5rem 0;
   color: rgba(255, 255, 255, 0.82);
@@ -1853,16 +1855,14 @@ body[data-active="contacts"] .form-status {
 }
 
 .home-feature-img {
-  background: linear-gradient(160deg, #eef4f8, #f8fbfd);
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  min-height: 220px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
 }
 
 .home-feature-img img {
-  max-height: 200px;
-  width: auto;
+  width: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -2139,7 +2139,7 @@ body.modal-open {
   .home-feature { grid-template-columns: 1fr; }
   .home-feature-body { border-left: 0; border-top: 1px solid var(--line); }
   .home-cat { grid-template-columns: 1fr; min-height: 0; }
-  .home-cat-img { min-height: 160px; }
+  .home-cat-img { min-height: 0; }
   .about-split { grid-template-columns: 1fr; gap: 1.75rem; }
   .about-split img,
   .about-photo img { height: min(52vw, 280px); }
