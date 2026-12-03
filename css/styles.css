@@ -922,25 +922,23 @@ a.is-disabled {
   color: var(--blue-600);
 }
 
-.contact-sheet {
-  max-width: 40rem;
-  margin: 0 auto;
+.contact-kicker {
+  margin: 0 0 1.1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-600);
 }
 
-.contact-sheet h3 {
-  margin: 1.4rem 0 0.45rem;
-  color: var(--blue-800);
-  font-size: 1rem;
+.contact-primary .contact-kicker {
+  margin: 1.1rem 0 0.15rem;
 }
 
-.contact-sheet p {
-  margin: 0 0 0.7rem;
-  line-height: 1.5;
-}
-
-.contact-sheet a {
-  color: var(--ink);
-  font-weight: 600;
+.contact-primary .contact-kicker:first-child {
+  margin-top: 0;
 }
 
 .office {
@@ -1485,6 +1483,7 @@ body[data-active="contacts"] .form-status {
   width: 100%;
   height: 420px;
   object-fit: cover;
+  object-position: center 45%;
 }
 
 .btn-ghost {
@@ -1505,39 +1504,40 @@ body[data-active="contacts"] .form-status {
 
 /* Consultation band — dark industrial strip (bridges to footer) */
 .consult-band {
-  background:
-    linear-gradient(105deg, rgba(3, 37, 56, 0.9) 0%, rgba(5, 58, 88, 0.78) 55%, rgba(3, 37, 56, 0.85) 100%),
-    url("../assets/images/banner-plant.jpg") center 50%/cover no-repeat;
-  border: 0;
-  padding: 3.5rem 0;
-  color: rgba(255, 255, 255, 0.82);
+  background: var(--blue-50);
+  border-top: 1px solid var(--line);
+  padding: 2.4rem 0;
+  color: var(--ink);
 }
 
 .consult-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem 3rem;
+  gap: 1.25rem 2.5rem;
   flex-wrap: wrap;
+  border-left: 3px solid var(--blue-700);
+  padding-left: 1.35rem;
 }
 
 .consult-text {
-  flex: 1 1 20rem;
-  max-width: 36rem;
+  flex: 1 1 18rem;
+  max-width: 40rem;
 }
 
 .consult-band .eyebrow {
-  color: rgba(160, 210, 235, 0.95);
+  color: var(--blue-600);
 }
 
 .consult-text h2 {
-  margin-bottom: 0.4rem;
-  color: var(--white);
+  margin-bottom: 0.35rem;
+  color: var(--blue-900);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
 }
 
 .consult-text p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
 }
 
 .consult-actions {
@@ -1548,32 +1548,19 @@ body[data-active="contacts"] .form-status {
   flex: 0 1 auto;
 }
 
-.consult-band .btn-primary {
-  background: var(--white);
-  color: var(--blue-900);
-  border-color: var(--white);
-  width: auto;
-  padding: 0.65rem 1.05rem;
-}
-
-.consult-band .btn-primary:hover {
-  background: var(--blue-50);
-  color: var(--blue-900);
-}
-
 .consult-link {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.02rem;
-  color: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--blue-800);
+  border-bottom: 1px solid rgba(5, 58, 88, 0.28);
   padding-bottom: 0.12rem;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .consult-link:hover {
-  color: var(--white);
-  border-bottom-color: var(--white);
+  color: var(--blue-600);
+  border-bottom-color: var(--blue-600);
 }
 
 /* On light pages (contacts form) phone link stays dark */
@@ -2510,9 +2497,10 @@ body.modal-open {
 
 .map-frame iframe {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 168px);
   border: 0;
 }
 
