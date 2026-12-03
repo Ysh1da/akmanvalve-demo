@@ -86,8 +86,8 @@
 <title>${escapeHtml(title)} — АКМАН</title><link rel="stylesheet" href="../css/styles.css?v=27"></head>
 <body data-active="products" data-depth="1"><div id="site-header"></div><main><section class="section"><div class="container">
 <div class="product-hero"><div class="gallery"><div class="gallery-main"><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}"></div></div>
-<div><span class="eyebrow">Наши продукты</span><h1>${escapeHtml(title)}</h1><p>${escapeHtml(subtitle)}</p>
-<a class="btn btn-blue" href="../inquiry.html?product=${encodeURIComponent(title)}">Запросить коммерческое предложение</a>${pdf ? ` <a class="btn btn-outline" data-product-catalog href="${escapeHtml(pdf)}" download>Скачать каталог</a>` : ""}</div></div>
+<div><span class="eyebrow">Продукция</span><h1>${escapeHtml(title)}</h1><p>${escapeHtml(subtitle)}</p>
+<a class="btn btn-blue" href="../inquiry.html?product=${encodeURIComponent(title)}">Запросить предложение</a>${pdf ? ` <a class="btn btn-outline" data-product-catalog href="${escapeHtml(pdf)}" download>Скачать каталог</a>` : ""}</div></div>
 ${specs ? `<div class="specs-wrap"><table class="specs">${specs}</table></div>` : ""}</div></section></main>
 <div id="site-footer"></div><script src="../js/i18n.js"></script><script src="../js/main.js?v=27"></script></body></html>`;
   }

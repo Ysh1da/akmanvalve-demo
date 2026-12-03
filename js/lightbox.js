@@ -132,7 +132,7 @@
 
   [zoomInBtn, zoomOutBtn, zoomResetBtn].forEach((btn, index) => {
     if (!btn) return;
-    const delta = index === 0 ? -STEP : index === 1 ? STEP : null;
+    const delta = index === 0 ? STEP : index === 1 ? -STEP : null;
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       setZoom(delta === null ? 1 : scale + delta);

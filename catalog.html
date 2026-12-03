@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=37">
+  <link rel="stylesheet" href="css/styles.css?v=39">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body data-active="products" data-depth="0">
@@ -35,17 +35,17 @@
           <p>Опишите параметры — подготовим технико-коммерческое предложение.</p>
         </div>
         <div class="consult-actions">
-          <a class="btn btn-primary" href="inquiry.html">Запросить ТКП</a>
+          <a class="btn btn-primary" href="inquiry.html">Запросить предложение</a>
           <a class="consult-link" href="tel:+74957903250">+7 495 790-32-50</a>
         </div>
       </div>
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="js/phrases.js?v=37"></script>
-  <script src="js/i18n.js?v=37"></script>
-  <script src="js/main.js?v=37"></script>
-  <script src="js/catalog.js?v=37"></script>
+  <script src="js/phrases.js?v=39"></script>
+  <script src="js/i18n.js?v=39"></script>
+  <script src="js/main.js?v=39"></script>
+  <script src="js/catalog.js?v=39"></script>
   <script>
     (async function () {
       const id = new URLSearchParams(location.search).get("id");
@@ -94,7 +94,7 @@
       document.title = entity.title + " — АКМАН";
 
       if (section) {
-        crumb.innerHTML = `<a href="index.html">Главная</a> <span>/</span> <a href="products.html">Наши продукты</a> <span>/</span> <strong>${esc(section.title)}</strong>`;
+        crumb.innerHTML = `<a href="index.html">Главная</a> <span>/</span> <a href="products.html">Продукция</a> <span>/</span> <strong>${esc(section.title)}</strong>`;
       } else {
         const parent = AkmanCatalog.getSection(folder.parentId, catalog) || AkmanCatalog.getNode(folder.parentId, catalog);
         const parentLink = parent
@@ -102,7 +102,7 @@
             ? parent.page
             : "catalog.html?id=" + encodeURIComponent(parent.id)
           : "products.html";
-        crumb.innerHTML = `<a href="index.html">Главная</a> <span>/</span> <a href="products.html">Наши продукты</a> <span>/</span> ${
+        crumb.innerHTML = `<a href="index.html">Главная</a> <span>/</span> <a href="products.html">Продукция</a> <span>/</span> ${
           parent ? `<a href="${parentLink}">${esc(parent.title)}</a> <span>/</span>` : ""
         } <strong>${esc(folder.title)}</strong>`;
       }

@@ -56,6 +56,7 @@
             <div class="search-results"></div>
           </div>
         </div>
+        <a href="${prefix}inquiry.html">Задать вопрос</a>
         <a href="tel:+74957903250">+7 495 790-32-50</a>
       </div>
     </div>

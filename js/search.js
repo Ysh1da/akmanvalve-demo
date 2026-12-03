@@ -3,7 +3,7 @@
   const INDEX = [
     { url: "index.html", title: { ru: "Главная", en: "Home" }, type: { ru: "Страница", en: "Page" }, keys: "акман akman home" },
     { url: "company.html", title: { ru: "О компании", en: "About the company" }, type: { ru: "Страница", en: "Page" }, keys: "компания about" },
-    { url: "products.html", title: { ru: "Наши продукты", en: "Our products" }, type: { ru: "Каталог", en: "Catalog" }, keys: "продукты products каталог" },
+    { url: "products.html", title: { ru: "Продукция", en: "Products" }, type: { ru: "Каталог", en: "Catalog" }, keys: "продукты products каталог" },
     { url: "documents.html", title: { ru: "Документы", en: "Documents" }, type: { ru: "Документы", en: "Documents" }, keys: "декларации сертификаты тип си" },
     { url: "contacts.html", title: { ru: "Контакты", en: "Contacts" }, type: { ru: "Страница", en: "Page" }, keys: "ткп контакты mail" },
     { url: "products/instruments.html", title: { ru: "Средства измерений", en: "Measuring instruments" }, type: { ru: "Продукты", en: "Products" }, keys: "расходомеры ротаметры уровнемеры flowmeters" },

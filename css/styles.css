@@ -469,7 +469,7 @@ a.is-disabled {
   inset: 0;
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.82) 0%, rgba(5, 58, 88, 0.55) 45%, rgba(3, 37, 56, 0.35) 100%),
-    url("../assets/images/hero-plant.jpg") center 40%/cover no-repeat;
+    url("../assets/images/hero-night.jpg") center 40%/cover no-repeat;
   transform: scale(1.02);
   animation: heroZoom 18s ease-in-out infinite alternate;
 }
@@ -526,7 +526,7 @@ a.is-disabled {
   min-height: min(86vh, 780px);
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.78) 0%, rgba(5, 58, 88, 0.52) 42%, rgba(3, 37, 56, 0.32) 100%),
-    url("../assets/images/hero-plant.jpg") center 40%/cover no-repeat;
+    url("../assets/images/hero-night.jpg") center 40%/cover no-repeat;
 }
 
 .hero-fresh .hero-content {
@@ -922,6 +922,27 @@ a.is-disabled {
   color: var(--blue-600);
 }
 
+.contact-sheet {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.contact-sheet h3 {
+  margin: 1.4rem 0 0.45rem;
+  color: var(--blue-800);
+  font-size: 1rem;
+}
+
+.contact-sheet p {
+  margin: 0 0 0.7rem;
+  line-height: 1.5;
+}
+
+.contact-sheet a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .office {
   padding: 0.25rem 2.25rem;
   border-left: 0;
@@ -1061,7 +1082,7 @@ body[data-active="contacts"] .form-status {
 .page-banner {
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.88), rgba(5, 58, 88, 0.72)),
-    url("../assets/images/hero-plant.jpg") center 45%/cover;
+    url("../assets/images/banner-towers.png") center 45%/cover;
   color: var(--white);
   padding: 3.2rem 0;
 }
@@ -1486,7 +1507,7 @@ body[data-active="contacts"] .form-status {
 .consult-band {
   background:
     linear-gradient(105deg, rgba(3, 37, 56, 0.9) 0%, rgba(5, 58, 88, 0.78) 55%, rgba(3, 37, 56, 0.85) 100%),
-    url("../assets/images/hero-plant.jpg") center 50%/cover no-repeat;
+    url("../assets/images/banner-plant.jpg") center 50%/cover no-repeat;
   border: 0;
   padding: 3.5rem 0;
   color: rgba(255, 255, 255, 0.82);
