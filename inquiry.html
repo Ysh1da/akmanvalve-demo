@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=40">
+  <link rel="stylesheet" href="css/styles.css?v=44">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body data-active="" data-depth="0">
@@ -22,19 +22,44 @@
       </div>
     </section>
 
-    <section class="section about-band" id="inquiry">
+    <section class="section" id="inquiry">
       <div class="container">
         <div id="inquiry-banner" class="inquiry-banner hidden">
           <p><span data-i18n="interested">Интересует:</span> <strong id="inquiry-product"></strong></p>
         </div>
 
-        <div id="yandex-form-root" class="yandex-form-root">
-          <div class="yandex-form-placeholder">
-            <span class="eyebrow">ТКП</span>
-            <h2 data-i18n="yandex_form_title">Форма запроса ТКП</h2>
-            <p>Здесь будет размещена Яндекс Форма. Пока она не подключена — напишите нам на <a href="mailto:mail@akmanvalve.ru">mail@akmanvalve.ru</a> или позвоните <a href="tel:+74957903250">+7 495 790-32-50</a>.</p>
+        <form class="kp-form inquiry-form" id="inquiry-form" method="get" action="https://forms.yandex.ru/u/6ae705ce852af39c86cf9668/" target="_blank">
+          <div class="form-grid">
+            <div class="form-row form-span">
+              <label for="inq-name"><span class="req" aria-hidden="true">*</span>ФИО</label>
+              <input id="inq-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-row form-span">
+              <label for="inq-company">Компания</label>
+              <input id="inq-company" name="Company" autocomplete="organization">
+            </div>
+            <div class="form-row form-span">
+              <label for="inq-phone"><span class="req" aria-hidden="true">*</span>Телефон</label>
+              <input id="inq-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="form-row form-span">
+              <label for="inq-mail"><span class="req" aria-hidden="true">*</span>Почта</label>
+              <input id="inq-mail" name="mail" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-row form-span">
+              <label for="inq-product"><span class="req" aria-hidden="true">*</span>Интересующий продукт</label>
+              <input id="inq-product" name="product" required>
+            </div>
+            <div class="form-row form-span">
+              <label for="inq-comment">Комментарий</label>
+              <textarea id="inq-comment" name="comment" rows="4"></textarea>
+            </div>
           </div>
-        </div>
+          <div class="form-actions">
+            <button class="btn btn-blue" type="submit">Запросить предложение</button>
+          </div>
+          <p class="inquiry-next">Откроется форма Яндекса с этими данными. Прикрепите файл и нажмите «Отправить». Если окно не открылось, напишите на <a href="mailto:mail@akmanvalve.ru">mail@akmanvalve.ru</a>.</p>
+        </form>
       </div>
     </section>
   </main>
@@ -42,7 +67,6 @@
   <script src="js/phrases.js?v=40"></script>
   <script src="js/i18n.js?v=40"></script>
   <script src="js/main.js?v=40"></script>
-  <script src="https://forms.yandex.ru/_static/embed.js"></script>
-  <script src="js/yandex-form.js?v=39"></script>
+  <script src="js/yandex-form.js?v=44"></script>
 </body>
 </html>
