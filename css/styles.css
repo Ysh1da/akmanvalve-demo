@@ -1678,6 +1678,21 @@ body[data-active="contacts"] .form-status {
   margin-right: 0.28rem;
 }
 
+.inquiry-form input[type="file"] {
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(5, 58, 88, 0.22);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+}
+
+.inquiry-form input[type="file"]:focus {
+  outline: none;
+  border-bottom-color: var(--blue-600);
+}
+
 .inquiry-next {
   margin: 0.9rem 0 0;
   max-width: 36rem;
@@ -1880,14 +1895,18 @@ body[data-active="contacts"] .form-status {
 
 .home-feature-img {
   background: var(--white);
-  display: flex;
-  align-items: center;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
 
 .home-feature-img img {
-  width: 100%;
-  height: auto;
+  position: absolute;
+  inset: 0.85rem;
+  width: calc(100% - 1.7rem);
+  height: calc(100% - 1.7rem);
   object-fit: contain;
+  object-position: center;
 }
 
 .home-feature-body {

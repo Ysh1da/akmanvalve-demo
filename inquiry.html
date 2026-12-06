@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=44">
+  <link rel="stylesheet" href="css/styles.css?v=45">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body data-active="" data-depth="0">
@@ -54,11 +54,15 @@
               <label for="inq-comment">Комментарий</label>
               <textarea id="inq-comment" name="comment" rows="4"></textarea>
             </div>
+            <div class="form-row form-span">
+              <label for="inq-files"><span class="req" aria-hidden="true">*</span>Файл</label>
+              <input id="inq-files" name="files" type="file" multiple required>
+            </div>
           </div>
           <div class="form-actions">
             <button class="btn btn-blue" type="submit">Запросить предложение</button>
           </div>
-          <p class="inquiry-next">Откроется форма Яндекса с этими данными. Прикрепите файл и нажмите «Отправить». Если окно не открылось, напишите на <a href="mailto:mail@akmanvalve.ru">mail@akmanvalve.ru</a>.</p>
+          <p class="inquiry-next" id="inquiry-status" role="status"></p>
         </form>
       </div>
     </section>
@@ -67,6 +71,6 @@
   <script src="js/phrases.js?v=40"></script>
   <script src="js/i18n.js?v=40"></script>
   <script src="js/main.js?v=40"></script>
-  <script src="js/yandex-form.js?v=44"></script>
+  <script src="js/yandex-form.js?v=47"></script>
 </body>
 </html>
