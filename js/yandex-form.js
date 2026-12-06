@@ -1,8 +1,10 @@
-/* Site inquiry form. Sends the answers, including files, to the Yandex form. */
+/* Fills the Yandex form in a hidden frame and submits it from this page. */
 (function () {
   const SURVEY_ID = "6ae705ce852af39c86cf9668";
-  const FORM_PAGE = "https://forms.yandex.ru/u/" + SURVEY_ID + "/";
-  const GATEWAY = "https://forms.yandex.ru/u/gateway/root/form/";
+  const FORM_PAGE = "https://forms.yandex.ru/u/" + SURVEY_ID + "/?iframe=1";
+  const TEXT_FIELDS = ["name", "Company", "phone", "mail", "product", "comment"];
+  const BUTTON_X = 60;
+  const BUTTON_FROM_BOTTOM = 77;
 
   function validUrl(value) {
     try {
@@ -26,93 +28,193 @@
   if (productField && product && !productField.value) productField.value = product;
 
   const form = document.getElementById("inquiry-form");
-  if (!form || !validUrl(FORM_PAGE)) return;
-  form.action = FORM_PAGE;
-
   const status = document.getElementById("inquiry-status");
+  const button = form && form.querySelector("button[type='submit']");
+  if (!form || !button || !validUrl(FORM_PAGE)) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "inquiry-submit";
+  button.parentNode.insertBefore(wrap, button);
+  wrap.appendChild(button);
+
+  const bridge = document.createElement("div");
+  bridge.className = "inquiry-bridge";
+  const frame = document.createElement("iframe");
+  frame.title = "Отправка заявки";
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  bridge.appendChild(frame);
+  wrap.appendChild(bridge);
+  bridge.style.pointerEvents = "none";
+
+  let formHeight = 900;
+  let frameReady = false;
+  let filesReady = true;
+  let fileTicket = 0;
+  let sent = false;
+
+  function say(text) {
+    if (status) status.textContent = text;
+  }
+
+  function send(slug, value) {
+    if (!frame.contentWindow || !frameReady) return;
+    frame.contentWindow.postMessage(JSON.stringify({
+      message: "set-question-value",
+      slug: slug,
+      value: value
+    }), "https://forms.yandex.ru");
+  }
 
   function fieldValue(name) {
     const field = form.elements.namedItem(name);
     return field && "value" in field ? field.value.trim() : "";
   }
 
-  function textValues() {
-    return {
-      name: fieldValue("name"),
-      Company: fieldValue("Company"),
-      phone: fieldValue("phone"),
-      mail: fieldValue("mail"),
-      product: fieldValue("product"),
-      comment: fieldValue("comment")
-    };
+  function sendText() {
+    TEXT_FIELDS.forEach(function (name) {
+      send(name, fieldValue(name));
+    });
   }
 
-  function openYandex(values) {
-    const url = new URL(FORM_PAGE);
-    Object.entries(values).forEach(function (entry) {
-      if (entry[1]) url.searchParams.set(entry[0], entry[1]);
+  function arm() {
+    const open = frameReady && filesReady && form.checkValidity();
+    bridge.style.pointerEvents = open ? "auto" : "none";
+  }
+
+  function place() {
+    const width = wrap.clientWidth || button.offsetWidth || 96;
+    const height = wrap.clientHeight || button.offsetHeight || 36;
+    const buttonY = formHeight - BUTTON_FROM_BOTTOM;
+    const scaleX = width / 96;
+    const scaleY = height / 36;
+    frame.style.width = "520px";
+    frame.style.height = formHeight + "px";
+    frame.style.left = (width / 2 - BUTTON_X) + "px";
+    frame.style.top = (height / 2 - buttonY) + "px";
+    frame.style.transformOrigin = BUTTON_X + "px " + buttonY + "px";
+    frame.style.transform = "scale(" + scaleX + ", " + scaleY + ")";
+  }
+
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(reader.error); };
+      reader.readAsDataURL(file);
     });
-    window.open(url.toString(), "_blank", "noopener");
-    if (status) {
-      status.textContent = "Форма Яндекса открыта с этими данными. Прикрепите выбранный файл там и нажмите «Отправить».";
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function sendFiles() {
+    const input = form.elements.namedItem("files");
+    const files = Array.from(input && input.files || []);
+    const ticket = ++fileTicket;
+    if (!frameReady) {
+      filesReady = files.length === 0;
+      return Promise.resolve();
     }
-  }
-
-  async function uploadFile(file) {
-    const body = new FormData();
-    body.append("file", file);
-    body.append("surveyId", SURVEY_ID);
-    const response = await fetch(GATEWAY + "uploadFile", {
-      method: "POST",
-      body: body,
-      credentials: "include"
-    });
-    if (!response.ok) throw new Error("upload");
-    const data = await response.json();
-    return {
-      name: data.name,
-      size: data.size,
-      url: data.url,
-      path: data.path,
-      loading: false
-    };
-  }
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    const button = form.querySelector("button[type='submit']");
-    const files = Array.from(form.elements.namedItem("files").files || []);
     if (!files.length) {
-      form.reportValidity();
-      return;
+      filesReady = true;
+      return Promise.resolve();
     }
-    if (button) button.disabled = true;
-    if (status) status.textContent = "";
-    const values = textValues();
-    try {
-      const uploaded = [];
-      for (const file of files) uploaded.push(await uploadFile(file));
-      const response = await fetch(GATEWAY + "postSurvey", {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          surveyId: SURVEY_ID,
-          values: Object.assign({}, values, { files: uploaded }),
-          parent: null,
-          key: null,
-          dryRun: false,
-          timestamp: Date.now(),
-          timezone: -new Date().getTimezoneOffset()
-        })
+    filesReady = false;
+    say("Файл прикрепляется.");
+    return files.reduce(function (chain, file) {
+      return chain.then(function () {
+        if (ticket !== fileTicket) return null;
+        return readFile(file).then(function (dataUrl) {
+          if (ticket !== fileTicket) return null;
+          send("files", { format: "dataUrl", dataUrl: dataUrl, name: file.name });
+          return wait(900);
+        });
       });
-      if (!response.ok) throw new Error("submit");
-      if (status) status.textContent = "Заявка отправлена.";
+    }, Promise.resolve()).then(function () {
+      if (ticket !== fileTicket) return;
+      filesReady = true;
+      if (status && status.textContent === "Файл прикрепляется.") say("");
+      arm();
+    }).catch(function () {
+      if (ticket !== fileTicket) return;
+      filesReady = false;
+      say("Не удалось прочитать файл. Выберите его ещё раз.");
+    });
+  }
+
+  function loadFrame() {
+    frameReady = false;
+    sent = false;
+    frame.src = "about:blank";
+    window.setTimeout(function () {
+      frame.src = FORM_PAGE;
+    }, 0);
+  }
+
+  window.addEventListener("message", function (event) {
+    if (event.source !== frame.contentWindow) return;
+    let data = event.data;
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch (_) { return; }
+    }
+    if (!data) return;
+    const height = Number(data["iframe-height"]);
+    if (height) {
+      const first = !frameReady;
+      formHeight = height;
+      frameReady = true;
+      place();
+      if (first) {
+        sendText();
+        sendFiles();
+      }
+      arm();
+    }
+    if (data.message === "sent") {
+      sent = true;
+      say("Заявка отправлена.");
+      filesReady = true;
+      fileTicket += 1;
       form.reset();
       if (productField && product) productField.value = product;
-    } catch (_) {
-      openYandex(values);
+      loadFrame();
     }
-    if (button) button.disabled = false;
   });
+
+  form.addEventListener("input", function (event) {
+    const field = event.target;
+    if (!field.name || TEXT_FIELDS.indexOf(field.name) < 0) return;
+    send(field.name, field.value.trim());
+    arm();
+  });
+
+  form.addEventListener("change", function (event) {
+    if (event.target && event.target.name === "files") sendFiles();
+    arm();
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    sendText();
+    if (!frameReady) say("Подождите, форма открывается.");
+    else if (!filesReady) say("Файл ещё прикрепляется.");
+    else {
+      form.reportValidity();
+      arm();
+    }
+  });
+
+  frame.addEventListener("pointerdown", function () {
+    sent = false;
+    say("");
+    window.setTimeout(function () {
+      if (!sent) say("Не удалось отправить заявку. Проверьте телефон, почту и файл.");
+    }, 8000);
+  });
+
+  window.addEventListener("resize", place);
+  place();
+  loadFrame();
 })();

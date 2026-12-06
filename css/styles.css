@@ -1693,6 +1693,25 @@ body[data-active="contacts"] .form-status {
   border-bottom-color: var(--blue-600);
 }
 
+.inquiry-submit {
+  position: relative;
+  display: inline-flex;
+}
+
+.inquiry-bridge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.inquiry-bridge iframe {
+  position: absolute;
+  border: 0;
+  opacity: 0;
+}
+
 .inquiry-next {
   margin: 0.9rem 0 0;
   max-width: 36rem;
