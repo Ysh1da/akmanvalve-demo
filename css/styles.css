@@ -1063,6 +1063,33 @@ body[data-active="contacts"] .form-status {
   object-fit: contain;
 }
 
+.type-block {
+  margin-top: 1.6rem;
+}
+
+.type-block h3 {
+  margin: 0 0 0.35rem;
+}
+
+.type-block p {
+  margin: 0;
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.shot-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;

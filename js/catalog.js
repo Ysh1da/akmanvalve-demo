@@ -46,6 +46,8 @@
     { id: "butterfly-valves", parentId: "soacv", kind: "folder", title: "Затворы дисковые", href: "products/butterfly-valves.html", image: "assets/images/5cf6c79bba27.png", builtin: true },
     { id: "gate-valves", parentId: "soacv", kind: "folder", title: "Задвижки", href: "products/gate-valves.html", image: "assets/images/985da41787d7.png", builtin: true },
     { id: "check-valves", parentId: "soacv", kind: "folder", title: "Клапаны обратные", href: "products/check-valves.html", image: "assets/images/49151193e920.png", builtin: true },
+    { id: "steam-traps", parentId: "soacv", kind: "folder", title: "Конденсатоотводчики", href: "products/steam-traps.html", image: "assets/images/catalog-src/traps/01.png", builtin: true },
+    { id: "line-blinds", parentId: "soacv", kind: "folder", title: "Заглушки поворотные", href: "products/line-blinds.html", image: "assets/images/catalog-src/blinds/01.png", builtin: true },
 
     { id: "tower-packings", parentId: "icp", kind: "folder", title: "Насадки башенные", href: "products/tower-packings.html", image: "assets/images/b182b10a204b.png", builtin: true },
     { id: "column-trays", parentId: "icp", kind: "folder", title: "Тарелки ректификационной колонны", href: "products/column-trays.html", image: "assets/images/b182b10a204b.png", builtin: true },

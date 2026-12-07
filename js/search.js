@@ -22,6 +22,8 @@
     { url: "products/globe-valves.html", title: { ru: "Клапаны (вентили)", en: "Globe valves" }, type: { ru: "Продукты", en: "Products" }, keys: "globe вентиль" },
     { url: "products/pressure-regulators.html", title: { ru: "Регуляторы давления", en: "Pressure regulators" }, type: { ru: "Продукты", en: "Products" }, keys: "pressure regulator" },
     { url: "products/ball-valves.html", title: { ru: "Краны шаровые", en: "Ball valves" }, type: { ru: "Продукты", en: "Products" }, keys: "ball шар" },
+    { url: "products/steam-traps.html", title: { ru: "Конденсатоотводчики", en: "Steam traps" }, type: { ru: "Продукты", en: "Products" }, keys: "конденсатоотводчик steam trap AF-SHT AF-STD AF-SBT AF-SFT" },
+    { url: "products/line-blinds.html", title: { ru: "Заглушки поворотные", en: "Line blinds" }, type: { ru: "Продукты", en: "Products" }, keys: "заглушка поворотная line blind" },
     { url: "products/butterfly-valves.html", title: { ru: "Затворы дисковые", en: "Butterfly valves" }, type: { ru: "Продукты", en: "Products" }, keys: "butterfly диск" },
     { url: "products/gate-valves.html", title: { ru: "Задвижки", en: "Gate valves" }, type: { ru: "Продукты", en: "Products" }, keys: "gate задвижка" },
     { url: "products/check-valves.html", title: { ru: "Клапаны обратные", en: "Check valves" }, type: { ru: "Продукты", en: "Products" }, keys: "check обратный" },
