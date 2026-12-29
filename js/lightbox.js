@@ -12,7 +12,25 @@
     return out;
   }
 
-  async function paintProtected(canvas, id) {
+  const VIEW_MAX = 640;
+  const THUMB_MAX = 180;
+
+  function stamp(ctx, width, height) {
+    ctx.save();
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = "#032538";
+    ctx.font = "600 16px 'Source Sans 3', sans-serif";
+    ctx.rotate(-Math.PI / 7);
+    const label = "АКМАН · только просмотр";
+    for (let y = -height; y < height * 2; y += 78) {
+      for (let x = -width; x < width * 2; x += 210) {
+        ctx.fillText(label, x, y);
+      }
+    }
+    ctx.restore();
+  }
+
+  async function paintProtected(canvas, id, maxSide) {
     const file = vault.files[String(id)];
     if (!file) return;
     const response = await fetch(prefix + "assets/docs/" + file);
@@ -20,9 +38,12 @@
     const bytes = decode(new Uint8Array(await response.arrayBuffer()));
     const type = bytes[0] === 0x89 ? "image/png" : "image/jpeg";
     const bitmap = await createImageBitmap(new Blob([bytes], { type }));
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    canvas.getContext("2d").drawImage(bitmap, 0, 0);
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    stamp(ctx, canvas.width, canvas.height);
     bitmap.close();
   }
 
@@ -36,7 +57,7 @@
       canvas.setAttribute("aria-hidden", "true");
       wrap.appendChild(canvas);
     }
-    paintProtected(canvas, card.getAttribute("data-doc-id")).catch(() => {});
+    paintProtected(canvas, card.getAttribute("data-doc-id"), THUMB_MAX).catch(() => {});
   });
 
   const box = document.getElementById("lightbox");
@@ -55,8 +76,8 @@
   const zoomLabel = box.querySelector(".lightbox-zoom-label");
 
   const MIN = 1;
-  const MAX = 2.6;
-  const STEP = 0.2;
+  const MAX = 1.2;
+  const STEP = 0.1;
   let scale = 1;
   let tx = 0;
   let ty = 0;
@@ -91,7 +112,7 @@
     tx = 0;
     ty = 0;
     applyTransform();
-    paintProtected(img, id).catch(() => {});
+    paintProtected(img, id, VIEW_MAX).catch(() => {});
     if (caption) caption.textContent = title || "";
     if (!box.open && typeof box.showModal === "function") box.showModal();
     document.body.style.overflow = "hidden";
@@ -191,9 +212,20 @@
     document.body.style.overflow = "";
   });
   document.addEventListener("keydown", (e) => {
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (key === "p" || key === "s")) {
+      e.preventDefault();
+      return;
+    }
     if (!isOpen()) return;
     if (e.key === "+" || e.key === "=") setZoom(scale + STEP);
     if (e.key === "-" || e.key === "_") setZoom(scale - STEP);
     if (e.key === "0") setZoom(1);
+  });
+  window.addEventListener("beforeprint", () => {
+    document.documentElement.classList.add("docs-printing");
+  });
+  window.addEventListener("afterprint", () => {
+    document.documentElement.classList.remove("docs-printing");
   });
 })();

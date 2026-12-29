@@ -30,6 +30,120 @@
   const form = document.getElementById("inquiry-form");
   const status = document.getElementById("inquiry-status");
   const button = form && form.querySelector("button[type='submit']");
+  const fileInput = document.getElementById("inq-files");
+  const drop = document.getElementById("inq-drop");
+  const fileList = document.getElementById("inq-file-list");
+  const MAX_BYTES = 10 * 1024 * 1024;
+
+  function say(text) {
+    if (status) status.textContent = text;
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " Б";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1).replace(".", ",") + " КБ";
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " МБ";
+  }
+
+  function currentFiles() {
+    return Array.from(fileInput && fileInput.files || []);
+  }
+
+  function assignFiles(files) {
+    if (!fileInput) return;
+    const transfer = new DataTransfer();
+    files.forEach(function (file) { transfer.items.add(file); });
+    fileInput.files = transfer.files;
+    fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function renderFiles() {
+    if (!fileList) return;
+    const files = currentFiles();
+    fileList.innerHTML = "";
+    if (fileInput) fileInput.setCustomValidity(files.length ? "" : "Приложите опросный лист.");
+    if (!files.length) {
+      fileList.classList.add("hidden");
+      return;
+    }
+    fileList.classList.remove("hidden");
+    files.forEach(function (file, index) {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = file.name + " · " + formatSize(file.size);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Убрать файл " + file.name);
+      remove.dataset.index = String(index);
+      remove.textContent = "×";
+      item.appendChild(name);
+      item.appendChild(remove);
+      fileList.appendChild(item);
+    });
+  }
+
+  function keepWithinLimit(files) {
+    const total = files.reduce(function (sum, file) { return sum + file.size; }, 0);
+    if (total <= MAX_BYTES) return files;
+    say("Суммарный размер файлов не должен превышать 10 МБ.");
+    return null;
+  }
+
+  function addFiles(incoming) {
+    const next = currentFiles().slice();
+    const seen = {};
+    next.forEach(function (file) { seen[file.name + ":" + file.size] = true; });
+    Array.from(incoming || []).forEach(function (file) {
+      const key = file.name + ":" + file.size;
+      if (seen[key]) return;
+      seen[key] = true;
+      next.push(file);
+    });
+    const kept = keepWithinLimit(next);
+    if (!kept) return;
+    assignFiles(kept);
+  }
+
+  if (fileInput && drop && fileList) {
+    ["dragenter", "dragover"].forEach(function (type) {
+      drop.addEventListener(type, function (event) {
+        event.preventDefault();
+        drop.classList.add("is-over");
+      });
+    });
+    drop.addEventListener("dragleave", function (event) {
+      if (drop.contains(event.relatedTarget)) return;
+      drop.classList.remove("is-over");
+    });
+    drop.addEventListener("drop", function (event) {
+      event.preventDefault();
+      drop.classList.remove("is-over");
+      addFiles(event.dataTransfer && event.dataTransfer.files);
+    });
+    fileInput.addEventListener("change", function () {
+      const files = currentFiles();
+      if (!keepWithinLimit(files)) {
+        fileInput.value = "";
+        renderFiles();
+        return;
+      }
+      if (status && status.textContent === "Суммарный размер файлов не должен превышать 10 МБ.") say("");
+      renderFiles();
+    });
+    fileList.addEventListener("click", function (event) {
+      const buttonEl = event.target.closest("button[data-index]");
+      if (!buttonEl) return;
+      const index = Number(buttonEl.dataset.index);
+      assignFiles(currentFiles().filter(function (_, i) { return i !== index; }));
+    });
+    if (form) {
+      form.addEventListener("reset", function () {
+        window.setTimeout(renderFiles, 0);
+      });
+    }
+    renderFiles();
+  }
+
   if (!form || !button || !validUrl(FORM_PAGE)) return;
 
   const wrap = document.createElement("div");
@@ -52,10 +166,6 @@
   let filesReady = true;
   let fileTicket = 0;
   let sent = false;
-
-  function say(text) {
-    if (status) status.textContent = text;
-  }
 
   function send(slug, value) {
     if (!frame.contentWindow || !frameReady) return;

@@ -1,5 +1,9 @@
 /* Shared layout: header, footer, mobile nav, reveal */
 (function () {
+  document.documentElement.classList.add("js");
+  document.addEventListener("visibilitychange", function () {
+    document.documentElement.classList.toggle("page-hidden", document.hidden);
+  });
   const depth = Number(document.body.dataset.depth || 0);
   const prefix = "../".repeat(depth);
   const active = document.body.dataset.active || "";
@@ -56,7 +60,7 @@
             <div class="search-results"></div>
           </div>
         </div>
-        <a href="${prefix}inquiry.html">Задать вопрос</a>
+        <a href="${prefix}inquiry.html" data-i18n="cta_tkp">${t("cta_tkp")}</a>
         <a href="tel:+74957903250">+7 495 790-32-50</a>
       </div>
     </div>
@@ -90,13 +94,17 @@
       </div>
       <div class="footer-bottom">
         <span data-i18n="footer_copy">${t("footer_copy")}</span>
+        <span class="footer-legal">
+          <a href="${prefix}privacy.html" data-i18n="footer_privacy">${t("footer_privacy")}</a>
+          <a href="${prefix}terms.html" data-i18n="footer_terms">${t("footer_terms")}</a>
+        </span>
       </div>
     </div>
   </footer>`;
   }
 
   function loadExtraScripts() {
-    const src = prefix + "js/search.js?v=34";
+    const src = prefix + "js/search.js?v=35";
     if ([...document.scripts].some((s) => (s.src || "").includes("js/search.js"))) {
       if (window.AkmanSearch) window.AkmanSearch.init();
       return;
@@ -118,6 +126,14 @@
     const burger = document.getElementById("burger");
     const nav = document.getElementById("nav");
     if (burger && nav) {
+      if (!nav.querySelector(".nav-mobile-ask")) {
+        const ask = document.createElement("a");
+        ask.className = "nav-mobile-ask";
+        ask.href = prefix + "inquiry.html";
+        ask.setAttribute("data-i18n", "cta_tkp");
+        ask.textContent = t("cta_tkp");
+        nav.appendChild(ask);
+      }
       if (!nav.querySelector(".nav-mobile-phone")) {
         const phone = document.createElement("a");
         phone.className = "nav-mobile-phone";

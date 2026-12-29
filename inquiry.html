@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=48">
+  <link rel="stylesheet" href="css/styles.css?v=59">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2">
 </head>
 <body data-active="" data-depth="0">
@@ -29,6 +29,7 @@
         </div>
 
         <form class="kp-form inquiry-form" id="inquiry-form" action="#" method="post">
+          <p class="form-req-note"><span class="req" aria-hidden="true">*</span> — обязательное поле. Без него заявку отправить нельзя.</p>
           <div class="form-grid">
             <div class="form-row form-span">
               <label for="inq-name"><span class="req" aria-hidden="true">*</span>ФИО</label>
@@ -47,21 +48,27 @@
               <input id="inq-mail" name="mail" type="email" autocomplete="email" required>
             </div>
             <div class="form-row form-span">
-              <label for="inq-product"><span class="req" aria-hidden="true">*</span>Интересующий продукт</label>
-              <input id="inq-product" name="product" required>
+              <label for="inq-product">Интересующий продукт</label>
+              <input id="inq-product" name="product">
             </div>
             <div class="form-row form-span">
               <label for="inq-comment">Комментарий</label>
               <textarea id="inq-comment" name="comment" rows="4"></textarea>
             </div>
             <div class="form-row form-span">
-              <label for="inq-files"><span class="req" aria-hidden="true">*</span>Файл</label>
-              <input id="inq-files" name="files" type="file" multiple required>
+              <label for="inq-files"><span class="req" aria-hidden="true">*</span>Опросный лист</label>
+              <div class="file-drop" id="inq-drop">
+                <input id="inq-files" name="files" type="file" multiple required accept=".pdf,.doc,.docx,.xls,.xlsx,.odt,.rtf,.zip,.rar,.7z,.jpg,.jpeg,.png,.dwg">
+                <p class="file-drop-title">Перетащите опросный лист сюда</p>
+                <p class="file-drop-hint">или нажмите, чтобы выбрать файл. Можно приложить ТЗ и чертежи, суммарно до 10 МБ.</p>
+              </div>
+              <ul class="file-list hidden" id="inq-file-list" aria-live="polite"></ul>
             </div>
           </div>
           <div class="form-actions">
             <button class="btn btn-blue" type="submit">Запросить предложение</button>
           </div>
+          <p class="form-consent">Отправляя заявку, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.</p>
           <p class="inquiry-next" id="inquiry-status" role="status"></p>
         </form>
       </div>
@@ -69,8 +76,8 @@
   </main>
   <div id="site-footer"></div>
   <script src="js/phrases.js?v=40"></script>
-  <script src="js/i18n.js?v=40"></script>
-  <script src="js/main.js?v=42"></script>
-  <script src="js/yandex-form.js?v=50"></script>
+  <script src="js/i18n.js?v=41"></script>
+  <script src="js/main.js?v=48"></script>
+  <script src="js/yandex-form.js?v=52"></script>
 </body>
 </html>

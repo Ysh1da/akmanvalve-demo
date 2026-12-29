@@ -21,5 +21,8 @@
     t.addEventListener("click", () => activate(t.getAttribute("data-doc-tab")));
   });
 
-  activate(tabs[0].getAttribute("data-doc-tab"));
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("tab") || location.hash.replace("#", "");
+  const known = [...tabs].some((t) => t.getAttribute("data-doc-tab") === requested);
+  activate(known ? requested : tabs[0].getAttribute("data-doc-tab"));
 })();

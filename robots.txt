@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /inquiry.html
+Sitemap: https://akmanvalve.ru/sitemap.xml
