@@ -40,11 +40,11 @@
     { id: "level-gauges", parentId: "cami", kind: "folder", title: "Уровнемеры", href: "products/level-gauges.html", image: "assets/images/cards/gfmr80-main.jpg", builtin: true },
 
     { id: "control-valves", parentId: "soacv", kind: "folder", title: "Клапаны регулирующие", href: "products/control-valves.html", image: "assets/images/cards/valve-1.jpg", builtin: true },
-    { id: "globe-valves", parentId: "soacv", kind: "folder", title: "Клапаны (вентили)", href: "products/globe-valves.html", image: "assets/images/cards/globe-1.jpg", builtin: true },
+    { id: "globe-valves", parentId: "soacv", kind: "folder", title: "Клапаны (вентили)", href: "products/globe-valves.html", image: "assets/images/cards/globe-1.jpg?v=60", builtin: true },
     { id: "pressure-regulators", parentId: "soacv", kind: "folder", title: "Регуляторы давления", href: "products/pressure-regulators.html", image: "assets/images/cards/reg-1.jpg", builtin: true },
     { id: "ball-valves", parentId: "soacv", kind: "folder", title: "Краны шаровые", href: "products/ball-valves.html", image: "assets/images/cards/valve-2.jpg", builtin: true },
     { id: "butterfly-valves", parentId: "soacv", kind: "folder", title: "Затворы дисковые", href: "products/butterfly-valves.html", image: "assets/images/cards/d43h-triple-eccentric-hard-seal-butterfly-valve-flanged.jpg", builtin: true },
-    { id: "gate-valves", parentId: "soacv", kind: "folder", title: "Задвижки", href: "products/gate-valves.html", image: "assets/images/cards/gate-1.jpg", builtin: true },
+    { id: "gate-valves", parentId: "soacv", kind: "folder", title: "Задвижки", href: "products/gate-valves.html", image: "assets/images/cards/gate-1.jpg?v=60", builtin: true },
     { id: "check-valves", parentId: "soacv", kind: "folder", title: "Клапаны обратные", href: "products/check-valves.html", image: "assets/images/cards/check-1.jpg", builtin: true },
 
     { id: "tower-packings", parentId: "icp", kind: "folder", title: "Насадки башенные", href: "products/tower-packings.html", image: "assets/images/cards/internals-4.jpg", builtin: true },

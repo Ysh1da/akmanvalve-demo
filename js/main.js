@@ -104,7 +104,7 @@
   }
 
   function loadExtraScripts() {
-    const src = prefix + "js/search.js?v=36";
+    const src = prefix + "js/search.js?v=37";
     if ([...document.scripts].some((s) => (s.src || "").includes("js/search.js"))) {
       if (window.AkmanSearch) window.AkmanSearch.init();
       return;
