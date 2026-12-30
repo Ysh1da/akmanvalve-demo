@@ -36,7 +36,7 @@
 
   const SEED_NODES = [
     { id: "flowmeters", parentId: "cami", kind: "folder", title: "Расходомеры", href: "products/flowmeters.html", image: "assets/images/fresh/fk60-1.jpg?v=60", builtin: true },
-    { id: "rotameters", parentId: "cami", kind: "folder", title: "Ротаметры", href: "products/rotameters.html", image: "assets/images/b182b10a204b.png", builtin: true },
+    { id: "rotameters", parentId: "cami", kind: "folder", title: "Ротаметры", href: "products/rotameters.html", image: "assets/images/partners/flownics/rotameter-1.jpg", builtin: true },
     { id: "level-gauges", parentId: "cami", kind: "folder", title: "Уровнемеры", href: "products/level-gauges.html", image: "assets/images/partners/greentech/gfmr80_main.jpg", builtin: true },
 
     { id: "control-valves", parentId: "soacv", kind: "folder", title: "Клапаны регулирующие", href: "products/control-valves.html", image: "assets/images/fresh/valve-1.jpg", builtin: true },
